@@ -120,7 +120,7 @@ export default {
 
     shouldShowReadMore() {
       const body = this.post.body || '';
-      return body.length > 200;
+      return body.length > 100;
     },
 
     formattedDate() {
