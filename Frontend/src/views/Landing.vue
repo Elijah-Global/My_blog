@@ -128,28 +128,7 @@
     </section>
 
     <!-- Footer -->
-    <footer class="bg-dark text-white py-4">
-      <div class="container">
-        <div class="row">
-          <div class="col-md-4">
-            <h5 class="mb-3">BlogSpace</h5>
-            <p class="text-muted">Empowering writers to share their voice with the world.</p>
-          </div>
-          <div class="col-md-4">
-            <h5 class="mb-3">Quick Links</h5>
-            <ul class="list-unstyled">
-              <li><router-link to="/Landing" class="text-muted text-decoration-none">Home</router-link></li>
-              <li><router-link to="/login" class="text-muted text-decoration-none">Sign In</router-link></li>
-              <li><router-link to="/register" class="text-muted text-decoration-none">Sign Up</router-link></li>
-            </ul>
-          </div>
-          <div class="col-md-4">
-            <h5 class="mb-3">Connect</h5>
-            <p class="text-muted">© 2024 BlogSpace. All rights reserved.</p>
-          </div>
-        </div>
-      </div>
-    </footer>
+    
   </div>
 </template>
 

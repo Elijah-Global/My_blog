@@ -10,7 +10,8 @@
           <div class="col-md-4">
             <h5 class="mb-3">Quick Links</h5>
             <ul class="list-unstyled">
-              <li><router-link to="/" class="text-light text-decoration-none">Home</router-link></li>
+              <li v-if="isAuthenticated"><router-link to="/" class="text-light text-decoration-none">Home</router-link></li>
+              <li v-if="!isAuthenticated"><router-link to="/landing" class="text-light text-decoration-none">Home</router-link></li>
               <li v-if="!isAuthenticated"><router-link to="/login" class="text-light text-decoration-none">Sign In</router-link></li>
               <li v-if="!isAuthenticated"><router-link to="/register" class="text-light text-decoration-none">Sign Up</router-link></li>
               <li v-if="isAuthenticated"><router-link to="/dashboard" class="text-light text-decoration-none">Dashboard</router-link></li>
