@@ -138,7 +138,7 @@
           <div class="col-md-4">
             <h5 class="mb-3">Quick Links</h5>
             <ul class="list-unstyled">
-              <li><router-link to="/" class="text-muted text-decoration-none">Home</router-link></li>
+              <li><router-link to="/Landing" class="text-muted text-decoration-none">Home</router-link></li>
               <li><router-link to="/login" class="text-muted text-decoration-none">Sign In</router-link></li>
               <li><router-link to="/register" class="text-muted text-decoration-none">Sign Up</router-link></li>
             </ul>

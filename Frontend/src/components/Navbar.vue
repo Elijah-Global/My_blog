@@ -1,8 +1,8 @@
 <template>
   <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
     <div class="container">
-      <router-link class="navbar-brand fw-bold text-primary fs-3" v-if="isAuthenticated" to="/">BlogSpace</router-link>
-      <router-link class="navbar-brand fw-bold text-primary fs-3" v-if="!isAuthenticated" to="/landing">BlogSpace</router-link>
+      <router-link class="navbar-brand fw-bold text-primary fs-3" v-if="isAuthenticated" to="/">ElijahBlog</router-link>
+      <router-link class="navbar-brand fw-bold text-primary fs-3" v-if="!isAuthenticated" to="/landing">ElijahBlog</router-link>
 
       <button
         class="navbar-toggler"
