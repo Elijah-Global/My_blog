@@ -1,5 +1,5 @@
 <template>
-  <nav class="navbar navbar-expand-lg navbar-light bg-light shadow-sm">
+  <nav class="navbar navbar-expand-lg fixed navbar-light bg-light shadow-sm">
     <div class="container">
       <router-link class="navbar-brand fw-bold text-primary fs-3" v-if="isAuthenticated" to="/">ElijahBlog</router-link>
       <router-link class="navbar-brand fw-bold text-primary fs-3" v-if="!isAuthenticated" to="/landing">ElijahBlog</router-link>
@@ -86,5 +86,10 @@ export default {
   background-color: rgb(13, 109, 252);
   color:#fff  !important;
   border-radius: 6px;
+}
+.fixed{
+  position: fixed !important;
+  width: 100%;
+  z-index: 200;
 }
 </style>

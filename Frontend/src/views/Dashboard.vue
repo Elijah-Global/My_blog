@@ -1,7 +1,7 @@
 <template>
   <div class="container py-5">
     <!-- Top Section: User Profile + Quick Actions -->
-    <div class="row mb-4">
+    <div class="row mt-5 mb-4">
       <div class="col-12">
         <div class="card shadow-sm mb-3">
           <div class="card-body">
