@@ -1,6 +1,6 @@
 <template>
   <div class="container py-5">
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mt-5">
       <div class="col-md-6">
         <div class="card shadow-sm">
           <div class="card-header bg-primary text-white">
@@ -41,9 +41,15 @@
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth.js';
 import { auth } from '@/services/api';
+import { useCustomToast } from '@/utils/toast';
 
 export default {
   name: 'Login',
+  
+  setup() {
+    const toast = useCustomToast();
+    return { toast };
+  },
 
   data() {
     return {
@@ -56,7 +62,7 @@ export default {
 
   created() {
     if (this.$route.query.registered === 'true') {
-      this.success = 'Registration successful! Please log in with your credentials.';
+      this.toast.success('Registration successful! Please log in with your credentials.');
     }
   },
 
@@ -68,13 +74,12 @@ export default {
         await auth.login({ email: this.email, password: this.password });
         const authStore = useAuthStore();
         await authStore.fetchUser();
+        this.toast.success('Successfully logged in!');
         this.$router.push('/');
       } catch (err) {
-        if (err.response && err.response.data && err.response.data.message) {
-          this.error = err.response.data.message;
-        } else {
-          this.error = 'Invalid email or password.';
-        }
+        const errorMessage = err.response?.data?.message || 'Invalid email or password.';
+        this.error = errorMessage;
+        this.toast.error(errorMessage);
         console.error(err);
       }
     },

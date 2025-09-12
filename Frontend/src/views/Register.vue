@@ -1,6 +1,6 @@
 <template>
   <div class="container py-5">
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mt-5">
       <div class="col-md-6">
         <div class="card shadow-sm">
           <div class="card-header bg-primary text-white">
@@ -49,9 +49,14 @@
 <script>
 import { useAuthStore } from '../stores/auth.js';
 import {auth} from '@/services/api'
+import { useToast } from 'vue-toastification'
 
 export default {
   name: 'Register',
+  setup() {
+    const toast = useToast()
+    return { toast }
+  },
 
   data() {
     return {
@@ -75,17 +80,14 @@ export default {
           password_confirmation: this.password_confirmation,
         });
 
-        // Redirect to login with a success message
-        this.$router.push({ 
-          path: '/login',
-          query: { registered: 'true' }
-        });
+        this.toast.success("Registration successful! Please login to continue.");
+        
+        // Redirect to login
+        this.$router.push('/login');
       } catch (err) {
-        if (err.response && err.response.data && err.response.data.message) {
-          this.error = err.response.data.message;
-        } else {
-          this.error = 'Registration failed. Please try again.';
-        }
+        const errorMessage = err.response?.data?.message || 'Registration failed. Please try again.';
+        this.toast.error(errorMessage);
+        this.error = errorMessage;
         console.error(err);
       }
     },

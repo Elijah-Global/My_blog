@@ -1,6 +1,6 @@
 <template>
   <div class="container py-5">
-    <div class="row justify-content-center">
+    <div class="row justify-content-center mt-5">
       <div class="col-md-8">
         <div class="card shadow-sm">
           <div class="card-header bg-success text-white">
@@ -58,9 +58,15 @@
 <script>
 import { createPost } from '@/services/posts.js';
 import { getCategories } from '@/services/category.js';
+import { useCustomToast } from '@/utils/toast';
 
 export default {
   name: 'CreatePost',
+
+  setup() {
+    const toast = useCustomToast();
+    return { toast };
+  },
 
   data() {
     return {
@@ -103,11 +109,13 @@ export default {
 
         try {
           await createPost(this.form);
-          this.success = 'Post created successfully.';
-            this.$router.push('/dashboard');
+          this.toast.success('Post created successfully!');
+          this.$router.push('/dashboard');
           this.form = { title: '', body: '', category_id: '', tags: '', image: null };
         } catch (err) {
-          this.error = 'Failed to create post.';
+          const errorMessage = err.response?.data?.message || 'Failed to create post. Please try again.';
+          this.error = errorMessage;
+          this.toast.error(errorMessage);
         }
       },
     },

@@ -142,9 +142,11 @@
 import { ref, computed, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { commentsService } from '@/services/comments'
+import { useCustomToast } from '@/utils/toast'
 
 export default {
   name: 'CommentSection',
+  
   props: {
     postId: {
       type: Number,
@@ -153,6 +155,7 @@ export default {
   },
   emits: ['comment-count-updated'],
   setup(props, { emit }) {
+    const toast = useCustomToast()
     const authStore = useAuthStore()
     const comments = ref([])
     const newComment = ref('')
@@ -184,8 +187,10 @@ export default {
         comments.value.unshift(response.comment || response)
         newComment.value = ''
         emit('comment-count-updated', comments.value.length)
+        toast.success('Comment added successfully!')
       } catch (error) {
         console.error('Error adding comment:', error)
+        toast.error('Failed to add comment. Please try again.')
       } finally {
         loading.value = false
       }
@@ -215,8 +220,10 @@ export default {
         }
         
         editingComment.value = null
+        toast.success('Comment updated successfully!')
       } catch (error) {
         console.error('Error updating comment:', error)
+        toast.error('Failed to update comment. Please try again.')
       } finally {
         loading.value = false
       }
@@ -230,8 +237,10 @@ export default {
         await commentsService.deleteComment(commentId)
         comments.value = comments.value.filter(c => c.id !== commentId)
         emit('comment-count-updated', comments.value.length)
+        toast.success('Comment deleted successfully!')
       } catch (error) {
         console.error('Error deleting comment:', error)
+        toast.error('Failed to delete comment. Please try again.')
       } finally {
         loading.value = false
       }

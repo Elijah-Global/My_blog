@@ -28,6 +28,7 @@
 import { ref, computed, onMounted } from 'vue'
 import { useAuthStore } from '@/stores/auth'
 import { likesService } from '@/services/likes'
+import { useCustomToast } from '@/utils/toast'
 
 export default {
   name: 'LikeButton',
@@ -54,8 +55,11 @@ export default {
 
     const isAuthenticated = computed(() => authStore.isAuthenticated)
 
+    const toast = useCustomToast()
+
     const toggleLike = async () => {
       if (!isAuthenticated.value) {
+        toast.warning('Please login to like posts')
         return
       }
 
@@ -65,8 +69,10 @@ export default {
         likesCount.value = response.likes_count
         isLiked.value = response.is_liked
         emit('like-toggled', { likesCount: likesCount.value, isLiked: isLiked.value })
+        toast.success(isLiked.value ? 'Post liked!' : 'Post unliked')
       } catch (error) {
         console.error('Error toggling like:', error)
+        toast.error('Failed to update like status')
       } finally {
         loading.value = false
       }

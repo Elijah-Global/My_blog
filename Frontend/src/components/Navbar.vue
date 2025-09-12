@@ -51,17 +51,24 @@
 <script>
 import { useAuthStore } from '@/stores/auth';
 import { computed } from 'vue';
+import { useCustomToast } from '@/utils/toast';
 
 export default {
   name: 'Navbar',
   setup() {
     const authStore = useAuthStore();
+    const toast = useCustomToast();
 
     const isAuthenticated = computed(() => authStore.isAuthenticated);
 
     const logout = async () => {
-      await authStore.logout();
-      window.location.href = '/login';
+      try {
+        await authStore.logout();
+        toast.success('Successfully logged out!');
+        window.location.href = '/login';
+      } catch (error) {
+        toast.error('An error occurred while logging out');
+      }
     };
 
     return {
