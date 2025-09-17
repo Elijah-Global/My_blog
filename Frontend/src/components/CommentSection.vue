@@ -140,9 +140,9 @@
 
 <script>
 import { ref, computed, onMounted } from 'vue'
-import { useAuthStore } from '@/stores/auth'
-import { commentsService } from '@/services/comments'
-import { useCustomToast } from '@/utils/toast'
+import { useAuthStore } from '../stores/auth'
+import { commentsService } from '../services/comments'
+import { useCustomToast } from '../utils/toast'
 
 export default {
   name: 'CommentSection',

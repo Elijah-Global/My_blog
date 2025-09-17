@@ -40,7 +40,7 @@
 </template>
 
 <script>
-import { getProfile, updateProfile } from '@/services/user';
+import { getProfile, updateProfile } from '../services/user';
 
 export default {
   name: 'EditProfile',

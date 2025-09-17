@@ -57,7 +57,7 @@
 import LikeButton from './LikeButton.vue'
 import CommentsModal from './CommentsModal.vue'
 import PostDetailsModal from './PostDetailsModal.vue'
-import { useCustomToast } from '@/utils/toast'
+import { useCustomToast } from '../utils/toast'
 
 export default {
   name: 'PostCard',

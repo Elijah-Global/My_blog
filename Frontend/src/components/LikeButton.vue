@@ -26,9 +26,10 @@
 
 <script>
 import { ref, computed, onMounted } from 'vue'
-import { useAuthStore } from '@/stores/auth'
-import { likesService } from '@/services/likes'
-import { useCustomToast } from '@/utils/toast'
+import { useAuthStore } from '../stores/auth'
+import { likesService } from '../services/likes'
+
+import { useCustomToast } from '../utils/toast'
 
 export default {
   name: 'LikeButton',

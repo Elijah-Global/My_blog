@@ -50,8 +50,8 @@
 </template>
 
 <script>
-import { getPost, updatePost } from '@/services/posts';
-import { getCategories } from '@/services/category';
+import { getPost, updatePost } from '../services/posts';
+import { getCategories } from '../services/category';
 
 export default {
   name: 'EditPost',

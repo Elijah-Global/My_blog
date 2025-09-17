@@ -49,9 +49,9 @@
 </template>
 
 <script>
-import { useAuthStore } from '@/stores/auth';
+import { useAuthStore } from '../stores/auth';
 import { computed } from 'vue';
-import { useCustomToast } from '@/utils/toast';
+import { useCustomToast } from '../utils/toast';
 
 export default {
   name: 'Navbar',

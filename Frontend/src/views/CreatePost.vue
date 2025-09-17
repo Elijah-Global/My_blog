@@ -56,9 +56,9 @@
 </template>
 
 <script>
-import { createPost } from '@/services/posts.js';
-import { getCategories } from '@/services/category.js';
-import { useCustomToast } from '@/utils/toast';
+import { createPost } from '../services/posts.js';
+import { getCategories } from '../services/category.js';
+import { useCustomToast } from '../utils/toast';
 
 export default {
   name: 'CreatePost',

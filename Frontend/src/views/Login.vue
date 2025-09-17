@@ -40,8 +40,8 @@
 <script>
 import { useRouter } from 'vue-router';
 import { useAuthStore } from '../stores/auth.js';
-import { auth } from '@/services/api';
-import { useCustomToast } from '@/utils/toast';
+import { auth } from '../services/api';
+import { useCustomToast } from '../utils/toast';
 
 export default {
   name: 'Login',

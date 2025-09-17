@@ -280,7 +280,7 @@
 <script>
 import { useAuthStore } from '../stores/auth.js';
 import api from '../services/api';
-import { publishPost, deletePost } from '@/services/posts.js';
+import { publishPost, deletePost } from '../services/posts.js';
 
 export default {
   name: 'Dashboard',

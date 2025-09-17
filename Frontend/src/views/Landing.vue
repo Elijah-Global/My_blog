@@ -133,7 +133,7 @@
 </template>
 
 <script>
-import { getRecentPosts } from '@/services/posts';
+import { getRecentPosts } from '../services/posts';
 
 export default {
   name: 'LandingPage',

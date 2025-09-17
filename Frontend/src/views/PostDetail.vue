@@ -34,7 +34,7 @@
 </template>
 
 <script>
-import { getPost } from '@/services/posts';
+import { getPost } from '../services/posts';
 
 export default {
   name: 'PostDetails',

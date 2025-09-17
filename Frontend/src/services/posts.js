@@ -1,7 +1,7 @@
 // src/services/posts.js
 
 import axios from 'axios';
-import api from '@/services/api';
+import api from './api';
 
 // Create a separate instance for public routes
 const publicApi = axios.create({

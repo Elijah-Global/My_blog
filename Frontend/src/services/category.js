@@ -1,4 +1,4 @@
-import axios from '@/services/api';
+import axios from './api';
 
 export async function getCategories() {
   try {

@@ -4,7 +4,7 @@ import Login from '../views/Login.vue';
 import Register from '../views/Register.vue';
 import Dashboard from '../views/Dashboard.vue';
 import CreatePost from '../views/CreatePost.vue';
-import Landing from '@/views/Landing.vue';
+import Landing from '../views/Landing.vue';
 
 const routes = [
   { path: '/', component: Home },

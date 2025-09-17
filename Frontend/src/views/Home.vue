@@ -60,9 +60,9 @@
 </template>
 
 <script>
-import { getCategories } from '@/services/category';
-import { getPosts } from '@/services/posts';
-import PostCard from '@/components/PostCard.vue';
+import { getCategories } from '../services/category';
+import { getPosts } from '../services/posts';
+import PostCard from '../components/PostCard.vue';
 
 export default {
   name: 'Home',

@@ -48,7 +48,7 @@
 
 <script>
 import { useAuthStore } from '../stores/auth.js';
-import {auth} from '@/services/api'
+import {auth} from '../services/api'
 import { useToast } from 'vue-toastification'
 
 export default {
