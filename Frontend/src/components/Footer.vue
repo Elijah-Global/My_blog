@@ -19,7 +19,7 @@
           </div>
           <div class="col-md-4">
             <h5 class="mb-3">Connect</h5>
-            <p class="text-light">© 2024 BlogSpace. All rights reserved.</p>
+            <p class="text-light">© 2025 BlogSpace. All rights reserved.</p>
           </div>
         </div>
       </div>
